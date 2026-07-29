@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Librarians — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html" class="active"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Librarians</span></div>
+          <h2>Librarian Staff</h2>
+          <p>42 staff members across morning, evening and reference desks.</p>
+        </div>
+        <a href="#" class="btn btn-primary" id="addLibrarianBtn">+ Add Librarian</a>
+      </div>
+
+      <div class="books-grid">
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:var(--grad-primary);font-size:26px;margin:0 auto 14px;">DS</div>
+          <h3 style="margin-bottom:2px;">Devolina Singha</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Chief Librarian</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>9 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Morning</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 98110 00112</p>
+          <span class="badge badge-green">On Duty</span>
+        </div>
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:var(--grad-warm);font-size:26px;margin:0 auto 14px;">KB</div>
+          <h3 style="margin-bottom:2px;">Karan Bose</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Reference Desk</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>3 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Evening</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 96110 33447</p>
+          <span class="badge badge-green">On Duty</span>
+        </div>
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:var(--grad-cool);font-size:26px;margin:0 auto 14px;">NT</div>
+          <h3 style="margin-bottom:2px;">Nisha Thomas</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Circulation Desk</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>5 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Morning</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 97220 11889</p>
+          <span class="badge badge-yellow">On Leave</span>
+        </div>
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:var(--grad-fresh);font-size:26px;margin:0 auto 14px;">VJ</div>
+          <h3 style="margin-bottom:2px;">Vikram Joshi</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Cataloguing</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>7 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Evening</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 95110 66123</p>
+          <span class="badge badge-green">On Duty</span>
+        </div>
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:linear-gradient(135deg,#7C3AED,#EC4899);font-size:26px;margin:0 auto 14px;">RS</div>
+          <h3 style="margin-bottom:2px;">Ritika Saxena</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Reference Desk</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>2 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Morning</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 94110 77556</p>
+          <span class="badge badge-green">On Duty</span>
+        </div>
+
+        <div class="card card-pad" style="text-align:center;">
+          <div class="avatar" style="width:76px;height:76px;background:linear-gradient(135deg,#06B6D4,#2563EB);font-size:26px;margin:0 auto 14px;">DP</div>
+          <h3 style="margin-bottom:2px;">Devika Prasad</h3>
+          <p style="margin-bottom:14px; font-size:13px;">Circulation Desk</p>
+          <div class="grid-2" style="text-align:left; font-size:13px; gap:10px; margin-bottom:14px;">
+            <div><span class="text-muted">Experience</span><br><strong>4 years</strong></div>
+            <div><span class="text-muted">Shift</span><br><strong>Evening</strong></div>
+          </div>
+          <p style="font-size:13px; margin-bottom:14px;">📞 +91 93110 88774</p>
+          <span class="badge badge-red">Off Duty</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

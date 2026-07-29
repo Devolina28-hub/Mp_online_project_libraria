@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html" class="active"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="profile-hero">
+        <div class="profile-avatar-lg">DS</div>
+        <div>
+          <h2 style="color:#fff; margin-bottom:4px;">Devolina Singha</h2>
+          <p style="color:rgba(255,255,255,.85); margin-bottom:10px;">Chief Librarian · Central Campus Library</p>
+          <div style="display:flex; gap:10px;">
+            <span class="badge" style="background:rgba(255,255,255,.18); color:#fff;">📍 New Delhi, India</span>
+            <span class="badge" style="background:rgba(255,255,255,.18); color:#fff;">🗓️ Joined Mar 2017</span>
+          </div>
+        </div>
+        <a href="settings.html" class="btn btn-ghost" style="margin-left:auto;">Edit Profile</a>
+      </div>
+
+      <div class="profile-grid">
+
+        <div class="card card-pad">
+          <h3 style="font-size:16px; margin-bottom:16px;">Contact Information</h3>
+          <div class="hbar-row" style="margin-bottom:14px;"><span class="text-muted" style="font-size:13px;">Email</span><br><strong style="font-size:14px;">devolina.singha@libraria.edu</strong></div>
+          <div class="hbar-row" style="margin-bottom:14px;"><span class="text-muted" style="font-size:13px;">Phone</span><br><strong style="font-size:14px;">+91 98110 00112</strong></div>
+          <div class="hbar-row" style="margin-bottom:14px;"><span class="text-muted" style="font-size:13px;">Department</span><br><strong style="font-size:14px;">Central Administration</strong></div>
+          <div class="hbar-row"><span class="text-muted" style="font-size:13px;">Shift</span><br><strong style="font-size:14px;">Morning (9 AM – 5 PM)</strong></div>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="font-size:16px; margin-bottom:16px;">About</h3>
+          <p style="font-size:14px; margin-bottom:0;">Devolina has led the Central Campus Library for over 9 years, overseeing cataloguing standards, circulation policy and staff training. She's passionate about making the reading experience effortless for every student.</p>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="font-size:16px; margin-bottom:16px;">Reading Statistics</h3>
+          <div class="pct-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="pct-card"><div class="pct-num">128</div><div class="pct-label">Books Read</div></div>
+            <div class="pct-card"><div class="pct-num">24</div><div class="pct-label">This Year</div></div>
+            <div class="pct-card"><div class="pct-num">4.7</div><div class="pct-label">Avg Rating Given</div></div>
+            <div class="pct-card"><div class="pct-num">6</div><div class="pct-label">Reading Lists</div></div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="font-size:16px; margin-bottom:16px;">Favourite Books</h3>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="row-person"><div class="book-cover" style="width:36px;height:48px;border-radius:6px;background:var(--grad-primary);"></div><div><strong style="font-size:14px;">Atomic Habits</strong><span style="font-size:12px;">James Clear</span></div></div>
+            <div class="row-person"><div class="book-cover" style="width:36px;height:48px;border-radius:6px;background:var(--grad-fresh);"></div><div><strong style="font-size:14px;">The Alchemist</strong><span style="font-size:12px;">Paulo Coelho</span></div></div>
+            <div class="row-person"><div class="book-cover" style="width:36px;height:48px;border-radius:6px;background:var(--grad-cool);"></div><div><strong style="font-size:14px;">Clean Code</strong><span style="font-size:12px;">Robert C. Martin</span></div></div>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="grid-column:1/-1;">
+          <h3 style="font-size:16px; margin-bottom:16px;">Activity History</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-primary);">✎</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Updated catalogue metadata for 40 titles</strong><span class="tl-date">2 days ago</span></div>
+                <p class="tl-desc">Corrected ISBN and category tags across the Science section.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-warm);">🧑‍💼</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Approved Karan Bose's shift change</strong><span class="tl-date">5 days ago</span></div>
+                <p class="tl-desc">Moved from Circulation Desk to Reference Desk, Evening shift.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-fresh);">📈</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Exported June's fine collection report</strong><span class="tl-date">3 weeks ago</span></div>
+                <p class="tl-desc">Shared with the finance office for reconciliation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

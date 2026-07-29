@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html" class="active"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Dashboard</span></div>
+          <h2>Welcome back, Devolina 👋</h2>
+          <p>Here's what's happening in your library today.</p>
+        </div>
+        <a href="books.html" class="btn btn-primary">+ Add New Book</a>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:var(--grad-primary);">📚</div>
+            <span class="stat-growth up">▲ 4.2%</span>
+          </div>
+          <div class="stat-num">18,432</div>
+          <div class="stat-label">Total Books</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:var(--grad-cool);">🎓</div>
+            <span class="stat-growth up">▲ 2.8%</span>
+          </div>
+          <div class="stat-num">6,250</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:var(--grad-warm);">🧑‍💼</div>
+            <span class="stat-growth up">▲ 1.1%</span>
+          </div>
+          <div class="stat-num">42</div>
+          <div class="stat-label">Total Librarians</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#EC4899,#F97316);">📥</div>
+            <span class="stat-growth down">▼ 0.6%</span>
+          </div>
+          <div class="stat-num">1,284</div>
+          <div class="stat-label">Borrowed Books</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:var(--grad-fresh);">📤</div>
+            <span class="stat-growth up">▲ 3.4%</span>
+          </div>
+          <div class="stat-num">1,096</div>
+          <div class="stat-label">Returned Books</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#7C3AED,#2563EB);">🗓️</div>
+            <span class="stat-growth up">▲ 5.9%</span>
+          </div>
+          <div class="stat-num">312</div>
+          <div class="stat-label">Reserved Books</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#06B6D4,#10B981);">✅</div>
+            <span class="stat-growth up">▲ 2.2%</span>
+          </div>
+          <div class="stat-num">16,036</div>
+          <div class="stat-label">Available Books</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-top">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FACC15,#F97316);">💰</div>
+            <span class="stat-growth up">▲ 7.5%</span>
+          </div>
+          <div class="stat-num">₹48,600</div>
+          <div class="stat-label">Fine Collection</div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="analytics-grid">
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h3>Books by Category</h3>
+              <p>Distribution across the catalogue</p>
+            </div>
+            <span class="badge badge-blue">This Month</span>
+          </div>
+          <div class="pie-wrap">
+            <div class="pie">
+              <div class="pie-center"><strong>18.4k</strong><span>Books</span></div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--primary);"></span>Fiction <span class="pct">35%</span></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--secondary);"></span>Programming <span class="pct">23%</span></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--accent-orange);"></span>Self-Help <span class="pct">18%</span></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--accent-cyan);"></span>Science <span class="pct">14%</span></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--accent-emerald);"></span>Other <span class="pct">10%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h3>Circulation Health</h3>
+              <p>Return &amp; renewal performance</p>
+            </div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>On-time Returns</span><span>82%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:82%; background:var(--grad-fresh);"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Overdue Books</span><span>11%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:11%; background:var(--danger);"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Renewed Books</span><span>7%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:7%; background:var(--warning);"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Fine Recovery Rate</span><span>91%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:91%; background:var(--grad-primary);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div>
+              <h3>Weekly Borrow Activity</h3>
+              <p>Books borrowed per day, this week</p>
+            </div>
+            <span class="badge badge-green">▲ 12% vs last week</span>
+          </div>
+          <div class="vbar-chart">
+            <div class="vbar-col"><div class="vbar" style="height:55%; background:var(--grad-primary);"><span class="vval">120</span></div><span class="vlabel">Mon</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:70%; background:var(--grad-cool);"><span class="vval">154</span></div><span class="vlabel">Tue</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:45%; background:var(--grad-warm);"><span class="vval">98</span></div><span class="vlabel">Wed</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:85%; background:var(--grad-primary);"><span class="vval">188</span></div><span class="vlabel">Thu</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:65%; background:var(--grad-fresh);"><span class="vval">142</span></div><span class="vlabel">Fri</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:38%; background:var(--grad-cool);"><span class="vval">82</span></div><span class="vlabel">Sat</span></div>
+            <div class="vbar-col"><div class="vbar" style="height:25%; background:var(--grad-warm);"><span class="vval">54</span></div><span class="vlabel">Sun</span></div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div><h3>Membership Mix</h3><p>Active member types</p></div>
+          </div>
+          <div class="ring-grid">
+            <div>
+              <div class="ring" style="background:conic-gradient(var(--primary) 0% 68%, var(--border) 68% 100%);"><span>68%</span></div>
+              <div class="ring-label">Students</div>
+            </div>
+            <div>
+              <div class="ring" style="background:conic-gradient(var(--secondary) 0% 22%, var(--border) 22% 100%);"><span>22%</span></div>
+              <div class="ring-label">Faculty</div>
+            </div>
+            <div>
+              <div class="ring" style="background:conic-gradient(var(--accent-orange) 0% 10%, var(--border) 10% 100%);"><span>10%</span></div>
+              <div class="ring-label">Guests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY + FEATURED BOOKS -->
+      <div class="analytics-grid">
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <div><h3>Recent Activity</h3><p>Latest events across the library</p></div>
+            <a href="reports.html" style="font-size:13px; color:var(--primary); font-weight:600;">View All</a>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-primary);">📥</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Book Borrowed — Atomic Habits</strong><span class="tl-date">Today, 10:24 AM</span></div>
+                <p class="tl-desc">Borrowed by Rohan Mehta, Dept. of Commerce.</p>
+                <span class="badge badge-blue" style="margin-top:8px;">Active</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-fresh);">🎓</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Student Registered — Priya Nair</strong><span class="tl-date">Today, 9:52 AM</span></div>
+                <p class="tl-desc">New membership created for BSc Computer Science.</p>
+                <span class="badge badge-green" style="margin-top:8px;">Completed</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--grad-warm);">📤</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Book Returned — Clean Code</strong><span class="tl-date">Yesterday, 4:10 PM</span></div>
+                <p class="tl-desc">Returned by Aman Verma, 2 days before due date.</p>
+                <span class="badge badge-green" style="margin-top:8px;">Completed</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--secondary);">🧑‍💼</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>New Librarian — Karan Bose</strong><span class="tl-date">Yesterday, 11:00 AM</span></div>
+                <p class="tl-desc">Joined the Evening Shift, Reference Desk.</p>
+                <span class="badge badge-blue" style="margin-top:8px;">Onboarded</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--warning);">💰</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Fine Paid — ₹40</strong><span class="tl-date">2 days ago</span></div>
+                <p class="tl-desc">Cleared by Sneha Iyer for overdue return.</p>
+                <span class="badge badge-yellow" style="margin-top:8px;">Cleared</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:var(--accent-cyan);">🗓️</div>
+              <div class="tl-body">
+                <div class="tl-top"><strong>Reservation Approved — Deep Work</strong><span class="tl-date">3 days ago</span></div>
+                <p class="tl-desc">Approved for pickup by Friday, 5 PM.</p>
+                <span class="badge badge-purple" style="margin-top:8px;">Approved</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-head"><div><h3>Fine Overview</h3><p>Collected vs pending, this month</p></div></div>
+          <div class="pct-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="pct-card"><div class="pct-num" style="color:var(--accent-emerald);">₹48,600</div><div class="pct-label">Collected</div></div>
+            <div class="pct-card"><div class="pct-num" style="color:var(--danger);">₹9,200</div><div class="pct-label">Pending</div></div>
+          </div>
+          <div style="height:16px;"></div>
+          <h3 style="font-size:14px;">Top Overdue Categories</h3>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Fiction</span><span>38</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:70%; background:var(--secondary);"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Programming</span><span>21</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:45%; background:var(--primary);"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbar-top"><span>Science</span><span>9</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:22%; background:var(--accent-cyan);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED BOOKS -->
+      <div class="flex-between" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:0;">Featured Books</h3>
+        <a href="books.html" style="font-size:13px; color:var(--primary); font-weight:600;">View Full Catalogue →</a>
+      </div>
+      <div class="books-grid">
+        <div class="card book-card">
+          <div class="book-cover" style="background:var(--grad-primary);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Atomic Habits</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">James Clear</span>
+            <span class="book-cat">Self-Help</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(2.1k)</span></div>
+            <p class="book-desc">Tiny changes, remarkable results.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+        <div class="card book-card">
+          <div class="book-cover" style="background:var(--grad-cool);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Deep Work</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Cal Newport</span>
+            <span class="book-cat">Productivity</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(1.4k)</span></div>
+            <p class="book-desc">Rules for focused success.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+        <div class="card book-card">
+          <div class="book-cover" style="background:var(--grad-warm);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Harry Potter</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-cat">Fiction</span>
+            <div class="book-rating">⭐ 4.9 <span class="num">(5.6k)</span></div>
+            <p class="book-desc">The Philosopher's Stone.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+        <div class="card book-card">
+          <div class="book-cover" style="background:var(--grad-fresh);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Psychology of Money</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Morgan Housel</span>
+            <span class="book-cat">Finance</span>
+            <div class="book-rating">⭐ 4.7 <span class="num">(1.9k)</span></div>
+            <p class="book-desc">Timeless lessons on wealth and greed.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

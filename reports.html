@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html" class="active"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Reports</span></div>
+          <h2>Library Reports</h2>
+          <p>Monthly performance across circulation, fines and members.</p>
+        </div>
+        <a href="#" class="btn btn-outline">⬇ Export Summary</a>
+      </div>
+
+      <!-- Monthly Borrow Report -->
+      <div class="card chart-card" style="margin-bottom:20px;">
+        <div class="chart-card-head">
+          <div><h3>Monthly Borrow Report</h3><p>Books borrowed per month, last 7 months</p></div>
+          <span class="badge badge-green">▲ 9% vs last month</span>
+        </div>
+        <div class="vbar-chart">
+          <div class="vbar-col"><div class="vbar" style="height:50%; background:var(--grad-primary);"><span class="vval">920</span></div><span class="vlabel">Jan</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:58%; background:var(--grad-cool);"><span class="vval">1080</span></div><span class="vlabel">Feb</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:65%; background:var(--grad-warm);"><span class="vval">1210</span></div><span class="vlabel">Mar</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:48%; background:var(--grad-fresh);"><span class="vval">890</span></div><span class="vlabel">Apr</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:72%; background:var(--grad-primary);"><span class="vval">1340</span></div><span class="vlabel">May</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:80%; background:var(--grad-cool);"><span class="vval">1490</span></div><span class="vlabel">Jun</span></div>
+          <div class="vbar-col"><div class="vbar" style="height:90%; background:var(--grad-warm);"><span class="vval">1670</span></div><span class="vlabel">Jul</span></div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Fine Collection -->
+        <div class="card chart-card">
+          <div class="chart-card-head"><div><h3>Fine Collection</h3><p>This month's recovery breakdown</p></div></div>
+          <div class="pie-wrap">
+            <div class="pie" style="background:conic-gradient(var(--accent-emerald) 0% 84%, var(--danger) 84% 100%);">
+              <div class="pie-center"><strong>₹57.8k</strong><span>Total</span></div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--accent-emerald);"></span>Collected <span class="pct">84%</span></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--danger);"></span>Pending <span class="pct">16%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Most Borrowed Books -->
+        <div class="card chart-card">
+          <div class="chart-card-head"><div><h3>Most Borrowed Books</h3><p>Top 4 titles this month</p></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Atomic Habits</span><span>214</span></div><div class="hbar-track"><div class="hbar-fill" style="width:95%; background:var(--grad-primary);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Harry Potter</span><span>198</span></div><div class="hbar-track"><div class="hbar-fill" style="width:88%; background:var(--secondary);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>The Alchemist</span><span>176</span></div><div class="hbar-track"><div class="hbar-fill" style="width:78%; background:var(--accent-orange);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Clean Code</span><span>142</span></div><div class="hbar-track"><div class="hbar-fill" style="width:63%; background:var(--accent-cyan);"></div></div></div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Popular Categories -->
+        <div class="card chart-card">
+          <div class="chart-card-head"><div><h3>Popular Categories</h3><p>Share of total borrows</p></div></div>
+          <div class="pct-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="pct-card"><div class="pct-num" style="color:var(--primary);">35%</div><div class="pct-label">Fiction</div></div>
+            <div class="pct-card"><div class="pct-num" style="color:var(--secondary);">23%</div><div class="pct-label">Programming</div></div>
+            <div class="pct-card"><div class="pct-num" style="color:var(--accent-orange);">18%</div><div class="pct-label">Self-Help</div></div>
+            <div class="pct-card"><div class="pct-num" style="color:var(--accent-cyan);">14%</div><div class="pct-label">Science</div></div>
+          </div>
+        </div>
+
+        <!-- Student Statistics -->
+        <div class="card chart-card">
+          <div class="chart-card-head"><div><h3>Student Statistics</h3><p>Engagement by department</p></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Computer Science</span><span>1,840</span></div><div class="hbar-track"><div class="hbar-fill" style="width:80%; background:var(--grad-primary);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Commerce</span><span>1,320</span></div><div class="hbar-track"><div class="hbar-fill" style="width:58%; background:var(--grad-cool);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Humanities</span><span>980</span></div><div class="hbar-track"><div class="hbar-fill" style="width:43%; background:var(--grad-warm);"></div></div></div>
+          <div class="hbar-row"><div class="hbar-top"><span>Engineering</span><span>860</span></div><div class="hbar-track"><div class="hbar-fill" style="width:38%; background:var(--grad-fresh);"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

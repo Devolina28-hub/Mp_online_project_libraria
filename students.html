@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html" class="active"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Students</span></div>
+          <h2>Student Records</h2>
+          <p>6,250 registered members across 14 departments.</p>
+        </div>
+        <a href="#" class="btn btn-primary" id="addStudentBtn">+ Add Student</a>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-toolbar">
+          <div class="left-tools">
+            <div class="field-search"><span>🔍</span><input type="text" placeholder="Search students..."></div>
+            <button class="chip-filter active">All</button>
+            <button class="chip-filter">Active</button>
+            <button class="chip-filter">Fine Due</button>
+            <button class="chip-filter">Suspended</button>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr><th>Student</th><th>Roll No.</th><th>Department</th><th>Email</th><th>Phone</th><th>Borrowed</th><th>Fine</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:var(--grad-primary);font-size:12px;">RM</div><div><strong>Rohan Mehta</strong><span>B.Com, 2nd Year</span></div></div></td>
+              <td>CS-2114</td><td>Commerce</td><td>rohan.mehta@edu.in</td><td>+91 98110 22334</td><td>2</td><td>₹0</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:var(--grad-warm);font-size:12px;">PN</div><div><strong>Priya Nair</strong><span>B.Sc, Computer Science</span></div></div></td>
+              <td>CS-2098</td><td>Computer Science</td><td>priya.nair@edu.in</td><td>+91 98220 44112</td><td>3</td><td>₹0</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:var(--grad-cool);font-size:12px;">AV</div><div><strong>Aman Verma</strong><span>B.Tech, 3rd Year</span></div></div></td>
+              <td>CS-1987</td><td>Engineering</td><td>aman.verma@edu.in</td><td>+91 99110 55221</td><td>1</td><td>₹40</td>
+              <td><span class="badge badge-yellow">Fine Due</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:var(--grad-fresh);font-size:12px;">SI</div><div><strong>Sneha Iyer</strong><span>M.A, English Literature</span></div></div></td>
+              <td>CS-1765</td><td>Humanities</td><td>sneha.iyer@edu.in</td><td>+91 97665 88910</td><td>0</td><td>₹0</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:linear-gradient(135deg,#7C3AED,#EC4899);font-size:12px;">KB</div><div><strong>Karan Bose</strong><span>B.Sc, Physics</span></div></div></td>
+              <td>CS-1642</td><td>Science</td><td>karan.bose@edu.in</td><td>+91 96110 33447</td><td>4</td><td>₹120</td>
+              <td><span class="badge badge-red">Suspended</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+            <tr>
+              <td><div class="row-person"><div class="avatar" style="width:38px;height:38px;background:linear-gradient(135deg,#06B6D4,#10B981);font-size:12px;">MD</div><div><strong>Meher Das</strong><span>BBA, 1st Year</span></div></div></td>
+              <td>CS-2201</td><td>Business</td><td>meher.das@edu.in</td><td>+91 95110 66123</td><td>1</td><td>₹0</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pagination" id="studentPagination">
+          <button>‹</button>
+          <button class="active">1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>…</button>
+          <button>521</button>
+          <button>›</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

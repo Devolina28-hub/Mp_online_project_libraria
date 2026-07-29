@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libraria — Modern Library Management System</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="#features">Features</a>
+      <a href="#books">Books</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="login.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🏛️ Trusted by 240+ campus libraries</span>
+      <h1>Run your library like a <span class="hero-highlight">well-organized shelf.</span></h1>
+      <p class="lead">Libraria brings cataloguing, borrowing, returns, fines and reporting into one clean dashboard — so librarians spend less time on paperwork and more time helping readers find their next book.</p>
+      <div class="hero-cta">
+        <a href="login.html" class="btn btn-primary">Get Started Free</a>
+        <a href="login.html" class="btn btn-outline">Login to Dashboard</a>
+      </div>
+      <div class="hero-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search for a book, author or ISBN...">
+        <button class="btn btn-primary btn-sm">Search</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>18,400+</strong><span>Books Catalogued</span></div>
+        <div><strong>6,250</strong><span>Active Students</span></div>
+        <div><strong>99.8%</strong><span>Uptime</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="shelf-row" style="top:16%; left:8%;">
+        <div class="book-spine" style="width:22px;height:150px;background:var(--accent-orange);"></div>
+        <div class="book-spine" style="width:18px;height:120px;background:#fff;"></div>
+        <div class="book-spine" style="width:26px;height:170px;background:var(--accent-cyan);"></div>
+        <div class="book-spine" style="width:16px;height:100px;background:var(--accent-emerald);"></div>
+      </div>
+      <div class="shelf-row" style="bottom:18%; right:10%;">
+        <div class="book-spine" style="width:20px;height:130px;background:var(--accent-pink);"></div>
+        <div class="book-spine" style="width:24px;height:160px;background:#fff;"></div>
+        <div class="book-spine" style="width:18px;height:110px;background:var(--warning);"></div>
+      </div>
+      <div class="floating-card" style="top:14%; right:8%;">
+        <span style="font-size:22px;">📚</span>
+        <div><strong style="font-size:13px;">Book Returned</strong><div style="font-size:11px;color:var(--text-muted);">Atomic Habits · Just now</div></div>
+      </div>
+      <div class="floating-card" style="bottom:14%; left:6%;">
+        <span style="font-size:22px;">✅</span>
+        <div><strong style="font-size:13px;">Fine Cleared</strong><div style="font-size:11px;color:var(--text-muted);">₹40 · Rohan Mehta</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a library needs, nothing it doesn't</h2>
+      <p>A focused toolkit for cataloguing, circulation and reporting — built for librarians, not IT departments.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card feature-card">
+        <div class="feature-icon" style="background:var(--grad-primary);">📚</div>
+        <h3>Smart Cataloguing</h3>
+        <p>Organize every title by category, author and availability with instant search.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon" style="background:var(--grad-warm);">🔄</div>
+        <h3>Borrow &amp; Return</h3>
+        <p>Track due dates, renewals and returns without a single spreadsheet.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon" style="background:var(--grad-cool);">🎓</div>
+        <h3>Student Records</h3>
+        <p>Keep borrowing history, fines and contact details in one clean profile.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon" style="background:var(--grad-fresh);">📈</div>
+        <h3>Live Reports</h3>
+        <p>Monthly trends, popular categories and fine collection at a glance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="books" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Catalogue</span>
+      <h2>Latest Books Added</h2>
+      <p>A peek at what's on the shelves this week.</p>
+    </div>
+    <div class="books-grid">
+
+      <div class="card book-card">
+        <div class="book-cover" style="background:var(--grad-primary);">
+          <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+          <span class="cover-title">Atomic Habits</span>
+        </div>
+        <div class="book-body">
+          <span class="book-author">James Clear</span>
+          <span class="book-cat">Self-Help</span>
+          <div class="book-rating">⭐ 4.8 <span class="num">(2.1k)</span></div>
+          <p class="book-desc">Tiny changes, remarkable results — a practical guide to building good habits.</p>
+          <div class="book-actions">
+            <a class="btn btn-primary">Borrow</a>
+            <a class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card book-card">
+        <div class="book-cover" style="background:var(--grad-cool);">
+          <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+          <span class="cover-title">Clean Code</span>
+        </div>
+        <div class="book-body">
+          <span class="book-author">Robert C. Martin</span>
+          <span class="book-cat">Programming</span>
+          <div class="book-rating">⭐ 4.7 <span class="num">(1.8k)</span></div>
+          <p class="book-desc">A handbook of agile software craftsmanship for writing maintainable code.</p>
+          <div class="book-actions">
+            <a class="btn btn-primary">Borrow</a>
+            <a class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card book-card">
+        <div class="book-cover" style="background:var(--grad-warm);">
+          <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+          <span class="cover-title">Deep Work</span>
+        </div>
+        <div class="book-body">
+          <span class="book-author">Cal Newport</span>
+          <span class="book-cat">Productivity</span>
+          <div class="book-rating">⭐ 4.6 <span class="num">(1.4k)</span></div>
+          <p class="book-desc">Rules for focused success in a distracted world.</p>
+          <div class="book-actions">
+            <a class="btn btn-outline btn-block">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card book-card">
+        <div class="book-cover" style="background:var(--grad-fresh);">
+          <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+          <span class="cover-title">The Alchemist</span>
+        </div>
+        <div class="book-body">
+          <span class="book-author">Paulo Coelho</span>
+          <span class="book-cat">Fiction</span>
+          <div class="book-rating">⭐ 4.9 <span class="num">(3.2k)</span></div>
+          <p class="book-desc">A shepherd's journey to find his personal legend.</p>
+          <div class="book-actions">
+            <a class="btn btn-primary">Borrow</a>
+            <a class="btn btn-outline">Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="books.html" class="btn btn-outline">Browse Full Catalogue →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Loved by librarians everywhere</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">Our fine collection tracking used to take a whole afternoon. Now it's a glance at the dashboard.</p>
+        <div class="testimonial-person">
+          <div class="avatar" style="width:44px;height:44px;background:var(--grad-primary);">MP</div>
+          <div><strong>Meera Pillai</strong><span>Chief Librarian, Delhi Public College</span></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">Students love how quickly they can check book availability before walking over.</p>
+        <div class="testimonial-person">
+          <div class="avatar" style="width:44px;height:44px;background:var(--grad-warm);">RK</div>
+          <div><strong>Rahul Khanna</strong><span>Librarian, St. Xavier's School</span></div>
+        </div>
+      </div>
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">The reports section alone replaced three of our old spreadsheets.</p>
+        <div class="testimonial-person">
+          <div class="avatar" style="width:44px;height:44px;background:var(--grad-fresh);">SD</div>
+          <div><strong>Sunita Desai</strong><span>Administrator, Greenfield University</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color:#fff;"><span class="logo-mark">📖</span>Libraria</a>
+        <p>A modern library management system built for schools, colleges and community libraries.</p>
+        <div class="social-icons">
+          <a href="#">📘</a><a href="#">🐦</a><a href="#">📷</a><a href="#">💼</a>
+        </div>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Libraria. All rights reserved.</span>
+      <span>Built for modern libraries.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

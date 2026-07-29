@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html" class="active"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Books</span></div>
+          <h2>Book Catalogue</h2>
+          <p>18,432 titles across 12 categories.</p>
+        </div>
+        <a href="#" class="btn btn-primary" id="addBookBtn">+ Add Book</a>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="card card-pad" style="margin-bottom:24px;">
+        <div class="table-toolbar" style="border:none; padding:0;">
+          <div class="left-tools">
+            <div class="field-search"><span>🔍</span><input type="text" id="bookSearch" placeholder="Search by title, author, ISBN..."></div>
+            <button class="chip-filter active" data-status="all">All</button>
+            <button class="chip-filter" data-status="available">Available</button>
+            <button class="chip-filter" data-status="borrowed">Borrowed</button>
+            <button class="chip-filter" data-status="reserved">Reserved</button>
+          </div>
+          <div class="left-tools" id="categoryChips">
+            <button class="chip-filter" data-category="fiction">Fiction</button>
+            <button class="chip-filter" data-category="programming">Programming</button>
+            <button class="chip-filter" data-category="self-help">Self-Help</button>
+            <button class="chip-filter" data-category="science">Science</button>
+            <button class="chip-filter" data-category="finance">Finance</button>
+            <button class="chip-filter" data-category="productivity">Productivity</button>
+            <button class="chip-filter" data-category="history">History</button>
+            <button class="chip-filter" data-category="biography">Biography</button>
+            <button class="chip-filter" data-category="mystery">Mystery</button>
+            <button class="chip-filter" data-category="fantasy">Fantasy</button>
+            <button class="chip-filter" data-category="business">Business</button>
+          </div>
+        </div>
+        <p id="bookResultCount" style="margin:14px 0 0; font-size:13px;"></p>
+      </div>
+
+      <!-- GRID -->
+      <p id="bookGridNoResults" style="display:none; text-align:center; padding:40px; color:var(--text-soft);">No books match your search. Try a different title, author or filter.</p>
+      <div class="books-grid" style="margin-bottom:32px;" id="bookGrid">
+
+        <div class="card book-card" data-title="atomic habits" data-author="james clear" data-category="self-help" data-status="available">
+          <div class="book-cover" style="background:var(--grad-primary);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Atomic Habits</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">James Clear</span>
+            <span class="book-cat">Self-Help</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(2.1k)</span></div>
+            <p class="book-desc">Tiny changes, remarkable results — a practical guide to building good habits.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="clean code" data-author="robert c. martin" data-category="programming" data-status="available">
+          <div class="book-cover" style="background:var(--grad-cool);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Clean Code</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Robert C. Martin</span>
+            <span class="book-cat">Programming</span>
+            <div class="book-rating">⭐ 4.7 <span class="num">(1.8k)</span></div>
+            <p class="book-desc">A handbook of agile software craftsmanship.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="deep work" data-author="cal newport" data-category="productivity" data-status="borrowed">
+          <div class="book-cover" style="background:var(--grad-warm);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Deep Work</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Cal Newport</span>
+            <span class="book-cat">Productivity</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(1.4k)</span></div>
+            <p class="book-desc">Rules for focused success in a distracted world.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="harry potter philosopher's stone" data-author="j.k. rowling" data-category="fiction" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Harry Potter &amp; the Philosopher's Stone</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-cat">Fiction</span>
+            <div class="book-rating">⭐ 4.9 <span class="num">(5.6k)</span></div>
+            <p class="book-desc">The boy who lived begins his journey at Hogwarts.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="the alchemist" data-author="paulo coelho" data-category="fiction" data-status="available">
+          <div class="book-cover" style="background:var(--grad-fresh);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">The Alchemist</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Paulo Coelho</span>
+            <span class="book-cat">Fiction</span>
+            <div class="book-rating">⭐ 4.9 <span class="num">(3.2k)</span></div>
+            <p class="book-desc">A shepherd's journey to find his personal legend.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="rich dad poor dad" data-author="robert kiyosaki" data-category="finance" data-status="reserved">
+          <div class="book-cover" style="background:linear-gradient(135deg,#F97316,#FACC15);">
+            <span class="book-availability" style="background:var(--warning); color:#7c4a03;">Reserved</span>
+            <span class="cover-title">Rich Dad Poor Dad</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Robert Kiyosaki</span>
+            <span class="book-cat">Finance</span>
+            <div class="book-rating">⭐ 4.5 <span class="num">(2.4k)</span></div>
+            <p class="book-desc">What the rich teach their kids about money.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">View Queue</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="the psychology of money" data-author="morgan housel" data-category="finance" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#06B6D4,#10B981);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">The Psychology of Money</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Morgan Housel</span>
+            <span class="book-cat">Finance</span>
+            <div class="book-rating">⭐ 4.7 <span class="num">(1.9k)</span></div>
+            <p class="book-desc">Timeless lessons on wealth, greed and happiness.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="introduction to algorithms" data-author="cormen leiserson rivest stein" data-category="programming" data-status="borrowed">
+          <div class="book-cover" style="background:linear-gradient(135deg,#2563EB,#1E293B);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Introduction to Algorithms</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Cormen, Leiserson, Rivest, Stein</span>
+            <span class="book-cat">Programming</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(980)</span></div>
+            <p class="book-desc">The definitive guide to algorithms and data structures.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="a brief history of time" data-author="stephen hawking" data-category="science" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#1E293B,#0EA5E9);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">A Brief History of Time</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Stephen Hawking</span>
+            <span class="book-cat">Science</span>
+            <div class="book-rating">⭐ 4.7 <span class="num">(2.3k)</span></div>
+            <p class="book-desc">A landmark tour of cosmology, from the Big Bang to black holes.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="cosmos" data-author="carl sagan" data-category="science" data-status="borrowed">
+          <div class="book-cover" style="background:linear-gradient(135deg,#312E81,#7C3AED);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Cosmos</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Carl Sagan</span>
+            <span class="book-cat">Science</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(1.6k)</span></div>
+            <p class="book-desc">A poetic journey through the universe and our place within it.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="sapiens" data-author="yuval noah harari" data-category="history" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#B45309,#F59E0B);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Sapiens</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Yuval Noah Harari</span>
+            <span class="book-cat">History</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(4.1k)</span></div>
+            <p class="book-desc">A brief history of humankind, from foragers to the digital age.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="educated" data-author="tara westover" data-category="biography" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#7F1D1D,#DC2626);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Educated</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Tara Westover</span>
+            <span class="book-cat">Biography</span>
+            <div class="book-rating">⭐ 4.7 <span class="num">(2.9k)</span></div>
+            <p class="book-desc">A memoir of a young woman's journey from isolation to education.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="gone girl" data-author="gillian flynn" data-category="mystery" data-status="borrowed">
+          <div class="book-cover" style="background:linear-gradient(135deg,#1F2937,#4B5563);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Gone Girl</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Gillian Flynn</span>
+            <span class="book-cat">Mystery</span>
+            <div class="book-rating">⭐ 4.5 <span class="num">(2.7k)</span></div>
+            <p class="book-desc">A marriage turns dark and twisted after a wife vanishes.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="the girl with the dragon tattoo" data-author="stieg larsson" data-category="mystery" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#0F172A,#334155);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">The Girl with the Dragon Tattoo</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Stieg Larsson</span>
+            <span class="book-cat">Mystery</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(2.0k)</span></div>
+            <p class="book-desc">A journalist and a hacker investigate a decades-old disappearance.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="the hobbit" data-author="j.r.r. tolkien" data-category="fantasy" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#166534,#22C55E);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">The Hobbit</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">J.R.R. Tolkien</span>
+            <span class="book-cat">Fantasy</span>
+            <div class="book-rating">⭐ 4.9 <span class="num">(3.8k)</span></div>
+            <p class="book-desc">Bilbo Baggins is swept into an unexpected adventure.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="harry potter chamber of secrets" data-author="j.k. rowling" data-category="fantasy" data-status="reserved">
+          <div class="book-cover" style="background:linear-gradient(135deg,#166534,#65A30D);">
+            <span class="book-availability" style="background:var(--warning); color:#7c4a03;">Reserved</span>
+            <span class="cover-title">Harry Potter &amp; the Chamber of Secrets</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">J.K. Rowling</span>
+            <span class="book-cat">Fantasy</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(4.9k)</span></div>
+            <p class="book-desc">Harry returns to Hogwarts and uncovers a dark secret.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">View Queue</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="thinking fast and slow" data-author="daniel kahneman" data-category="self-help" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#9A3412,#FB923C);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">Thinking, Fast and Slow</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Daniel Kahneman</span>
+            <span class="book-cat">Self-Help</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(2.5k)</span></div>
+            <p class="book-desc">How two systems of thought shape every judgement we make.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="the lean startup" data-author="eric ries" data-category="business" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#0369A1,#38BDF8);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">The Lean Startup</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Eric Ries</span>
+            <span class="book-cat">Business</span>
+            <div class="book-rating">⭐ 4.5 <span class="num">(1.7k)</span></div>
+            <p class="book-desc">How today's entrepreneurs build wildly successful businesses.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="zero to one" data-author="peter thiel" data-category="business" data-status="borrowed">
+          <div class="book-cover" style="background:linear-gradient(135deg,#171717,#525252);">
+            <span class="book-availability" style="background:var(--danger); color:#fff;">Borrowed</span>
+            <span class="cover-title">Zero to One</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">Peter Thiel</span>
+            <span class="book-cat">Business</span>
+            <div class="book-rating">⭐ 4.6 <span class="num">(1.5k)</span></div>
+            <p class="book-desc">Notes on startups, and how to build the future.</p>
+            <div class="book-actions"><a class="btn btn-outline btn-block">Reserve</a></div>
+          </div>
+        </div>
+
+        <div class="card book-card" data-title="1984" data-author="george orwell" data-category="fiction" data-status="available">
+          <div class="book-cover" style="background:linear-gradient(135deg,#7F1D1D,#1F2937);">
+            <span class="book-availability" style="background:var(--accent-emerald); color:#fff;">Available</span>
+            <span class="cover-title">1984</span>
+          </div>
+          <div class="book-body">
+            <span class="book-author">George Orwell</span>
+            <span class="book-cat">Fiction</span>
+            <div class="book-rating">⭐ 4.8 <span class="num">(5.1k)</span></div>
+            <p class="book-desc">A dystopian vision of surveillance, truth and control.</p>
+            <div class="book-actions"><a class="btn btn-primary">Borrow</a><a class="btn btn-outline">Details</a></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TABLE VIEW -->
+      <div class="card table-card" id="reservations">
+        <div class="table-toolbar">
+          <h3 style="margin-bottom:0;">Table View</h3>
+          <span class="badge badge-blue">20 of 18,432 shown</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Title</th><th>Author</th><th>Category</th><th>ISBN</th><th>Status</th><th>Copies</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="bookTableBody">
+            <tr data-title="atomic habits" data-author="james clear" data-category="self-help" data-status="available"><td>Atomic Habits</td><td>James Clear</td><td>Self-Help</td><td>978-0735211292</td><td><span class="badge badge-green">Available</span></td><td>6</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="clean code" data-author="robert c. martin" data-category="programming" data-status="available"><td>Clean Code</td><td>Robert C. Martin</td><td>Programming</td><td>978-0132350884</td><td><span class="badge badge-green">Available</span></td><td>4</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="deep work" data-author="cal newport" data-category="productivity" data-status="borrowed"><td>Deep Work</td><td>Cal Newport</td><td>Productivity</td><td>978-1455586691</td><td><span class="badge badge-red">Borrowed</span></td><td>0</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="harry potter" data-author="j.k. rowling" data-category="fiction" data-status="available"><td>Harry Potter</td><td>J.K. Rowling</td><td>Fiction</td><td>978-0747532699</td><td><span class="badge badge-green">Available</span></td><td>9</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="the alchemist" data-author="paulo coelho" data-category="fiction" data-status="available"><td>The Alchemist</td><td>Paulo Coelho</td><td>Fiction</td><td>978-0061122415</td><td><span class="badge badge-green">Available</span></td><td>5</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="rich dad poor dad" data-author="robert kiyosaki" data-category="finance" data-status="reserved"><td>Rich Dad Poor Dad</td><td>Robert Kiyosaki</td><td>Finance</td><td>978-1612680194</td><td><span class="badge badge-yellow">Reserved</span></td><td>1</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="psychology of money" data-author="morgan housel" data-category="finance" data-status="available"><td>Psychology of Money</td><td>Morgan Housel</td><td>Finance</td><td>978-8194790919</td><td><span class="badge badge-green">Available</span></td><td>3</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="intro to algorithms" data-author="cormen et al." data-category="programming" data-status="borrowed"><td>Intro to Algorithms</td><td>Cormen et al.</td><td>Programming</td><td>978-0262033848</td><td><span class="badge badge-red">Borrowed</span></td><td>0</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="a brief history of time" data-author="stephen hawking" data-category="science" data-status="available"><td>A Brief History of Time</td><td>Stephen Hawking</td><td>Science</td><td>978-0553380163</td><td><span class="badge badge-green">Available</span></td><td>4</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="cosmos" data-author="carl sagan" data-category="science" data-status="borrowed"><td>Cosmos</td><td>Carl Sagan</td><td>Science</td><td>978-0345331359</td><td><span class="badge badge-red">Borrowed</span></td><td>0</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="sapiens" data-author="yuval noah harari" data-category="history" data-status="available"><td>Sapiens</td><td>Yuval Noah Harari</td><td>History</td><td>978-0062316097</td><td><span class="badge badge-green">Available</span></td><td>7</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="educated" data-author="tara westover" data-category="biography" data-status="available"><td>Educated</td><td>Tara Westover</td><td>Biography</td><td>978-0399590504</td><td><span class="badge badge-green">Available</span></td><td>3</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="gone girl" data-author="gillian flynn" data-category="mystery" data-status="borrowed"><td>Gone Girl</td><td>Gillian Flynn</td><td>Mystery</td><td>978-0307588364</td><td><span class="badge badge-red">Borrowed</span></td><td>0</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="the girl with the dragon tattoo" data-author="stieg larsson" data-category="mystery" data-status="available"><td>The Girl with the Dragon Tattoo</td><td>Stieg Larsson</td><td>Mystery</td><td>978-0307949486</td><td><span class="badge badge-green">Available</span></td><td>5</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="the hobbit" data-author="j.r.r. tolkien" data-category="fantasy" data-status="available"><td>The Hobbit</td><td>J.R.R. Tolkien</td><td>Fantasy</td><td>978-0547928227</td><td><span class="badge badge-green">Available</span></td><td>6</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="harry potter chamber of secrets" data-author="j.k. rowling" data-category="fantasy" data-status="reserved"><td>Harry Potter &amp; the Chamber of Secrets</td><td>J.K. Rowling</td><td>Fantasy</td><td>978-0439064873</td><td><span class="badge badge-yellow">Reserved</span></td><td>1</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="thinking fast and slow" data-author="daniel kahneman" data-category="self-help" data-status="available"><td>Thinking, Fast and Slow</td><td>Daniel Kahneman</td><td>Self-Help</td><td>978-0374533557</td><td><span class="badge badge-green">Available</span></td><td>4</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="the lean startup" data-author="eric ries" data-category="business" data-status="available"><td>The Lean Startup</td><td>Eric Ries</td><td>Business</td><td>978-0307887894</td><td><span class="badge badge-green">Available</span></td><td>3</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="zero to one" data-author="peter thiel" data-category="business" data-status="borrowed"><td>Zero to One</td><td>Peter Thiel</td><td>Business</td><td>978-0804139298</td><td><span class="badge badge-red">Borrowed</span></td><td>0</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr data-title="1984" data-author="george orwell" data-category="fiction" data-status="available"><td>1984</td><td>George Orwell</td><td>Fiction</td><td>978-0451524935</td><td><span class="badge badge-green">Available</span></td><td>8</td>
+              <td class="table-actions"><button>✎</button><button>🗑</button></td></tr>
+            <tr id="bookNoResults" style="display:none;"><td colspan="7" style="text-align:center; padding:40px; color:var(--text-soft);">No books match your search. Try a different title, author or filter.</td></tr>
+          </tbody>
+        </table>
+        <div class="pagination" id="bookPagination">
+          <button>‹</button>
+          <button class="active">1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>…</button>
+          <button>842</button>
+          <button>›</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

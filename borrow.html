@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borrow a Book — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html" class="active"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / Circulation / <span>Borrow Book</span></div>
+          <h2>Issue a Book</h2>
+          <p>Fill in the details below to record a new borrow.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns:.9fr 1.1fr; align-items:start;">
+
+        <!-- BOOK + STUDENT INFO -->
+        <div>
+          <div class="card card-pad" style="margin-bottom:20px;">
+            <h3 style="font-size:15px; margin-bottom:16px;">Book Details</h3>
+            <div style="display:flex; gap:16px;">
+              <div class="book-cover" style="width:100px; height:130px; border-radius:12px; flex-shrink:0; background:var(--grad-primary);">
+                <span class="cover-title" style="font-size:13px;">Atomic Habits</span>
+              </div>
+              <div>
+                <h3 style="margin-bottom:4px;">Atomic Habits</h3>
+                <p style="margin-bottom:8px; font-size:13px;">James Clear</p>
+                <span class="book-cat" style="margin-bottom:8px; display:inline-block;">Self-Help</span>
+                <p style="font-size:13px; margin-bottom:4px;">ISBN: 978-0735211292</p>
+                <span class="badge badge-green">6 Copies Available</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <h3 style="font-size:15px; margin-bottom:16px;">Student Information</h3>
+            <div class="row-person" style="margin-bottom:16px;">
+              <div class="avatar" style="width:52px;height:52px;background:var(--grad-warm);">PN</div>
+              <div><strong style="font-size:15px;">Priya Nair</strong><span style="font-size:13px;">Roll No. CS-2098 · B.Sc Computer Science</span></div>
+            </div>
+            <div class="grid-2" style="font-size:13px; gap:12px;">
+              <div><span class="text-muted">Books Currently Borrowed</span><br><strong>3</strong></div>
+              <div><span class="text-muted">Outstanding Fine</span><br><strong>₹0</strong></div>
+              <div><span class="text-muted">Membership Status</span><br><span class="badge badge-green">Active</span></div>
+              <div><span class="text-muted">Member Since</span><br><strong>Aug 2023</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BORROW FORM -->
+        <div class="card card-pad">
+          <h3 style="font-size:15px; margin-bottom:20px;">Borrow Form</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Student Roll Number</label>
+              <input type="text" class="input" value="CS-2098">
+            </div>
+            <div class="form-group">
+              <label>Book ISBN</label>
+              <input type="text" class="input" value="978-0735211292">
+            </div>
+            <div class="form-group">
+              <label>Issue Date</label>
+              <input type="date" class="input" value="2026-07-27">
+            </div>
+            <div class="form-group">
+              <label>Due Date</label>
+              <input type="date" class="input" value="2026-08-10">
+            </div>
+            <div class="form-group full">
+              <label>Borrowing Period</label>
+              <select class="input">
+                <option>14 Days (Standard)</option>
+                <option>21 Days (Faculty)</option>
+                <option>7 Days (Reference)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Notes (optional)</label>
+              <textarea class="input" rows="3" placeholder="Add any remarks about this borrow..."></textarea>
+            </div>
+          </div>
+
+          <div class="card-pad" style="background:var(--bg); border-radius:14px; margin-bottom:20px; padding:18px;">
+            <h3 style="font-size:14px; margin-bottom:12px;">Borrow Summary</h3>
+            <div class="hbar-row" style="margin-bottom:8px;">
+              <div class="hbar-top mb-0"><span>Book</span><span>Atomic Habits</span></div>
+            </div>
+            <div class="hbar-row" style="margin-bottom:8px;">
+              <div class="hbar-top mb-0"><span>Student</span><span>Priya Nair</span></div>
+            </div>
+            <div class="hbar-row" style="margin-bottom:8px;">
+              <div class="hbar-top mb-0"><span>Due Date</span><span>10 Aug 2026</span></div>
+            </div>
+            <div class="hbar-row">
+              <div class="hbar-top mb-0"><span>Late Fee (per day)</span><span>₹5</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px;">
+            <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Confirm Borrow</a>
+            <a href="books.html" class="btn btn-outline">Cancel</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

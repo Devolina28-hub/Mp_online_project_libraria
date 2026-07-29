@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — Libraria</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">📖</span><span class="logo-text">Libraria</span></div>
+    <nav class="side-nav">
+      <span class="nav-label">Main</span>
+      <a href="dashboard.html"><span class="ic">📊</span>Dashboard</a>
+      <a href="books.html"><span class="ic">📚</span>Books</a>
+      <a href="students.html"><span class="ic">🎓</span>Students</a>
+      <a href="librarians.html"><span class="ic">🧑‍💼</span>Librarians</a>
+      <span class="nav-label">Circulation</span>
+      <a href="borrow.html"><span class="ic">📥</span>Borrow Books</a>
+      <a href="return.html"><span class="ic">📤</span>Return Books</a>
+      <a href="books.html#reservations"><span class="ic">🗓️</span>Reservations</a>
+      <a href="books.html#categories"><span class="ic">🏷️</span>Categories</a>
+      <span class="nav-label">Account</span>
+      <a href="reports.html"><span class="ic">📈</span>Reports</a>
+      <a href="profile.html"><span class="ic">👤</span>Profile</a>
+      <a href="settings.html" class="active"><span class="ic">⚙️</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html"><span class="ic">🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search books, students, librarians...">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn tooltip" data-tip="Notifications">🔔<span class="dot"></span></button>
+        <button class="icon-btn tooltip" data-tip="Messages">✉️<span class="dot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" style="width:40px;height:40px;background:var(--grad-primary);font-size:14px;">DS</div>
+          <div class="info"><strong>Devolina Singha</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <div class="page-head">
+        <div>
+          <div class="breadcrumb">Home / <span>Settings</span></div>
+          <h2>Settings</h2>
+          <p>Manage your account, notifications and system preferences.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <div class="card settings-nav">
+          <a href="#personal" class="active">👤 Personal Settings</a>
+          <a href="#notifications">🔔 Notifications</a>
+          <a href="#theme">🎨 Theme</a>
+          <a href="#security">🔒 Security</a>
+          <a href="#backup">💾 Backup</a>
+          <a href="#privacy">🕵️ Privacy</a>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+
+          <div class="card card-pad" id="personal">
+            <h3 style="font-size:16px; margin-bottom:18px;">Personal Settings</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Full Name</label><input type="text" class="input" value="Devolina Singha"></div>
+              <div class="form-group"><label>Email Address</label><input type="email" class="input" value="devolina.singha@libraria.edu"></div>
+              <div class="form-group"><label>Phone Number</label><input type="text" class="input" value="+91 98110 00112"></div>
+              <div class="form-group"><label>Role</label><input type="text" class="input" value="Chief Librarian" disabled></div>
+            </div>
+            <a href="#" class="btn btn-primary">Save Changes</a>
+          </div>
+
+          <div class="card card-pad" id="notifications">
+            <h3 style="font-size:16px; margin-bottom:8px;">Notification Settings</h3>
+            <div class="toggle-row">
+              <div><strong>Overdue Reminders</strong><span>Get notified when a book is 1 day overdue</span></div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>New Reservations</strong><span>Alert when a student reserves a book</span></div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Weekly Summary Email</strong><span>Receive a digest every Monday morning</span></div>
+              <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card card-pad" id="theme">
+            <h3 style="font-size:16px; margin-bottom:8px;">Theme Settings</h3>
+            <div class="toggle-row">
+              <div><strong>Compact Sidebar</strong><span>Show icons only in the navigation menu</span></div>
+              <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>High Contrast Mode</strong><span>Increase contrast for better readability</span></div>
+              <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card card-pad" id="security">
+            <h3 style="font-size:16px; margin-bottom:18px;">Security Settings</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Current Password</label><input type="password" class="input" placeholder="••••••••"></div>
+              <div class="form-group"><label>New Password</label><input type="password" class="input" placeholder="••••••••"></div>
+            </div>
+            <div class="toggle-row" style="border:none; padding-top:0;">
+              <div><strong>Two-Factor Authentication</strong><span>Add an extra layer of security to your account</span></div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <a href="#" class="btn btn-primary" style="margin-top:10px;">Update Password</a>
+          </div>
+
+          <div class="card card-pad" id="backup">
+            <h3 style="font-size:16px; margin-bottom:8px;">Backup Settings</h3>
+            <div class="toggle-row">
+              <div><strong>Automatic Daily Backup</strong><span>Back up the catalogue database every night</span></div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Backup Location</strong><span>Cloud Storage — libraria-backups</span></div>
+              <button class="btn btn-outline btn-sm">Change</button>
+            </div>
+          </div>
+
+          <div class="card card-pad" id="privacy">
+            <h3 style="font-size:16px; margin-bottom:8px;">Privacy Settings</h3>
+            <div class="toggle-row">
+              <div><strong>Show Profile to Students</strong><span>Let students see librarian contact details</span></div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Share Usage Analytics</strong><span>Help improve Libraria with anonymous data</span></div>
+              <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
